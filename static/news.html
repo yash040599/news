@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI News — Story</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo">Y</span>
+      <span>AI News</span>
+    </div>
+    <button id="refresh-btn" onclick="refreshStory()">↻ Refresh comments &amp; summary</button>
+  </div>
+
+  <div class="container">
+    <a class="back" href="/">← Back to dashboard</a>
+    <div class="status" id="status">Loading story…</div>
+    <div id="content" style="display:none">
+      <h1 class="headline" id="headline"></h1>
+      <div class="meta" id="meta"></div>
+
+      <div class="panel" style="margin-top:16px">
+        <h2>AI Summary</h2>
+        <div class="body" id="article-summary"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Discussion Summary <span id="disc-refresh-note"></span></h2>
+        <div class="body" id="discussion-summary"></div>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <h2 style="margin:0">The Story</h2>
+          <div class="spacer"></div>
+          <a id="article-link" target="_blank" rel="noopener">Open article ↗</a>
+          <a id="hn-link" target="_blank" rel="noopener">HN thread ↗</a>
+        </div>
+        <div class="body" id="story-text" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Top Comments</h2>
+        <div id="comments"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => loadStory(false));
+  </script>
+</body>
+</html>

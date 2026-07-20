@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI News — Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo">Y</span>
+      <span>AI News</span>
+      <span class="tag" id="source-tag">from Hacker News</span>
+    </div>
+    <button class="primary" id="refresh-btn" onclick="loadStories()">↻ Refresh</button>
+  </div>
+
+  <div class="container">
+    <div class="status" id="status">Loading latest stories…</div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", loadStories);
+  </script>
+</body>
+</html>
